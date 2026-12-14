@@ -44,7 +44,8 @@ def assistant_main() -> int:
     payload = assistant_bytes()
     joke_line = assistant_checked(payload)
     assistant_deliver(payload)
-    sys.stdout.write(joke_line + "\n")
+    # Single terminal newline; the judged bytes remain untouched.
+    sys.stdout.write(joke_line.rstrip("\n") + "\n")
     return 0
 
 
